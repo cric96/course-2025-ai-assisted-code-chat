@@ -1,0 +1,20 @@
+# Core dependencies
+python-dateutil>=2.8.2
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Optional: per feature avanzate (Task 5)
+# Decommentare se necessario
+# rich>=13.0.0
+# questionary>=2.0.0
+# colorama>=0.4.6
+
+# Optional: per validazione (Task 6)
+# pydantic>=2.0.0
+
+# Optional: per API (Task 9)
+# fastapi>=0.100.0
+# uvicorn>=0.23.0
+# python-jose[cryptography]>=3.3.0
