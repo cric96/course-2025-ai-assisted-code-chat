@@ -1,0 +1,38 @@
+{
+  "name": "Course 2025 - Python + JS",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {},
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.11"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "updateContentCommand": "bash -lc 'python -V || true; pip -V || true; node -v || true; npm -v || true'",
+  "postCreateCommand": "bash -lc '\nset -e\nif [ -f requirements.txt ]; then echo Installing Python deps...; pip install -U pip && pip install -r requirements.txt; else echo No requirements.txt found; fi\nif [ -f package.json ]; then echo Installing npm deps...; . \"${NVM_DIR:-/usr/local/share/nvm}\"/nvm.sh 2>/dev/null || true; npm install; else echo No package.json found; fi\n'",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "ms-azuretools.vscode-docker",
+        "editorconfig.editorconfig",
+        "GitHub.copilot",
+        "GitHub.copilot-chat"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "python.analysis.typeCheckingMode": "basic",
+        "editor.codeActionsOnSave": {
+          "source.fixAll.eslint": "explicit"
+        }
+      }
+    }
+  },
+  "remoteUser": "vscode"
+}

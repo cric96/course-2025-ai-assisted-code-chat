@@ -1,250 +1,151 @@
-# Level 1.1 - Sistema di Gestione Prenotazioni
+# Collaborative Board Management Application
 
-Benvenuti al progetto di gestione prenotazioni! Questo è un sistema per gestire prenotazioni di risorse (sale riunioni, attrezzature, etc.) sviluppato per esercitarsi con GitHub Copilot.
+A collaborative board management application for teams to organize tasks, track progress, and coordinate work. Built with Node.js and Express, using a file-based JSON storage system.
 
-## Struttura del Progetto
+## Features
 
-```
-level-1.1/
-├── src/                        # Codice sorgente
-│   ├── __init__.py
-│   ├── models.py              # Modelli di dati (Prenotazione, Risorsa, Utente)
-│   ├── reservation_manager.py # Logica di gestione prenotazioni
-│   ├── storage.py             # Persistenza dati (JSON)
-│   └── main.py                # CLI per interagire con il sistema
-├── test/                       # Test unitari
-│   ├── __init__.py
-│   └── test_reservations.py
-├── requirements.txt            # Dipendenze del progetto
-├── .gitignore
-└── README.md
-```
+- **Board Management**: Create multiple boards with customizable columns
+- **Task Cards**: Full-featured cards with assignments, due dates, and priorities
+- **Team Collaboration**: Invite team members and track activity
+- **Simple Authentication**: Email/password authentication with session management
+- **Responsive Design**: Works on desktop, tablet, and mobile browsers
 
-## 🚀 Installazione e Setup
+## Tech Stack
 
-### 1. Creare un ambiente virtuale (consigliato)
+- **Backend**: Node.js, Express.js
+- **Storage**: JSON file-based persistence
+- **Authentication**: bcrypt password hashing, cookie-based sessions
+- **Code Quality**: ESLint with ES6+ standards
 
+## Prerequisites
+
+- Node.js 18.x or higher
+- npm 9.x or higher
+
+## Installation
+
+1. Clone the repository:
+   ```bash
+   git clone [repo-url]
+   cd corse-ai-advanced
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Create environment configuration:
+   ```bash
+   cp .env.example .env
+   ```
+
+4. Update `.env` with your configuration:
+   - Change `SESSION_SECRET` to a secure random string
+   - Adjust other settings as needed
+
+## Development
+
+Start the development server with hot-reload:
 ```bash
-cd level-1.1
-
-# Creare l'ambiente virtuale
-python -m venv venv
-
-# Attivare l'ambiente virtuale
-# Su Linux/Mac:
-source venv/bin/activate
-# Su Windows:
-# venv\Scripts\activate
+npm run dev
 ```
 
-### 2. Installare le dipendenze
+The server will start on `http://localhost:3000`
 
+## Production
+
+Start the production server:
 ```bash
-pip install -r requirements.txt
+npm start
 ```
 
-### 3. Inizializzare i dati di esempio
+## Project Structure
 
+```
+corse-ai-advanced/
+├── src/
+│   ├── index.js           # Main application entry point
+│   ├── routes/            # API route handlers
+│   ├── models/            # Data models (Board, User)
+│   ├── middleware/        # Express middleware (auth, validation)
+│   └── utils/             # Utility functions (file I/O, helpers)
+├── data/
+│   ├── boards/            # Board JSON files
+│   └── users/             # User JSON files
+├── docs/
+│   └── testing.md         # Manual testing checklist
+├── .env.example           # Environment variable template
+├── .eslintrc.json         # ESLint configuration
+├── ARCHITECTURE.md        # System architecture documentation
+├── CONTRIBUTING.md        # Development and contribution guidelines
+├── PRODUCT.md             # Product features and requirements
+└── package.json           # Project dependencies
+```
+
+## Available Scripts
+
+- `npm start` - Start the production server
+- `npm run dev` - Start development server with hot-reload
+- `npm run lint` - Run ESLint to check code quality
+- `npm test` - Run tests (to be implemented)
+
+## API Endpoints
+
+- `GET /health` - Health check endpoint
+- `GET /api` - API information and available endpoints
+- `/api/auth` - Authentication endpoints (to be implemented)
+- `/api/boards` - Board management endpoints (to be implemented)
+- `/api/users` - User management endpoints (to be implemented)
+
+## Configuration
+
+See `.env.example` for all available configuration options:
+
+- `PORT` - Server port (default: 3000)
+- `SESSION_SECRET` - Secret for session encryption
+- `MAX_BOARDS_PER_USER` - Maximum boards per user (default: 10)
+- `MAX_CARDS_PER_BOARD` - Maximum cards per board (default: 100)
+- `SESSION_EXPIRY_HOURS` - Session expiration time (default: 24)
+
+## Development Guidelines
+
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) for:
+- Code style requirements
+- Git workflow
+- Testing guidelines
+- Pull request process
+
+## Architecture
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for detailed information about:
+- System design and components
+- Data flow
+- Storage layer
+- Authentication approach
+
+## Testing
+
+Manual testing checklist is available in `docs/testing.md`
+
+Run linter before committing:
 ```bash
-python -m src.main init-demo
+npm run lint
 ```
 
-Questo comando crea:
-- 3 utenti di esempio
-- 5 risorse (sale riunioni, attrezzature, veicoli, postazioni)
-- 2 prenotazioni di esempio per domani
+## Limitations
 
-## 📖 Come Usare il Sistema
+- Maximum 10 boards per user
+- Maximum 100 cards per board
+- No real-time WebSocket updates (5-second polling)
+- No file attachments (links only)
+- Sessions expire after 24 hours
+- Responsive web only (no native mobile apps)
 
-### Comandi Disponibili
+## License
 
-Il sistema si usa tramite linea di comando con la sintassi:
-```bash
-python -m src.main <comando> [opzioni]
-```
+ISC
 
-### Esempi Pratici
+## Support
 
-#### Vedere le statistiche del sistema
-```bash
-python -m src.main stats
-```
-
-#### Listare tutte le risorse
-```bash
-python -m src.main list-resources
-```
-
-#### Listare risorse di un tipo specifico
-```bash
-python -m src.main list-resources --type sala_riunioni
-# Altri tipi: attrezzatura, veicolo, postazione
-```
-
-#### Vedere tutte le prenotazioni
-```bash
-python -m src.main list-reservations
-```
-
-#### Creare una nuova prenotazione
-```bash
-python -m src.main create-reservation <USER_ID> <RESOURCE_ID> "2025-10-25 09:00:00" "2025-10-25 11:00:00" --purpose "Riunione team"
-```
-
-**Esempio concreto: Prima lista gli ID, poi crea la prenotazione**
-```bash
-python -m src.main list-resources
-python -m src.main list-reservations  # per vedere gli ID utente
-```
-
-#### Cancellare una prenotazione
-```bash
-python -m src.main cancel-reservation <RESERVATION_ID>
-```
-
-#### Verificare disponibilità di una risorsa
-```bash
-python -m src.main check-availability <RESOURCE_ID> "2025-10-25"
-python -m src.main check-availability <RESOURCE_ID> "2025-10-25" --duration 2
-```
-
-## 🧪 Eseguire i Test
-
-### Eseguire tutti i test
-```bash
-pytest test/ -v
-```
-
-### Eseguire test con coverage
-```bash
-pytest test/ -v --cov=src --cov-report=html
-```
-
-## 📊 Workflow Tipico
-
-```bash
-# 1. Inizializza i dati di esempio (solo la prima volta)
-python -m src.main init-demo
-
-# 2. Vedi le statistiche iniziali
-python -m src.main stats
-
-# 3. Esplora le risorse disponibili
-python -m src.main list-resources
-
-# 4. Verifica la disponibilità di una sala per domani
-python -m src.main check-availability <RESOURCE_ID> "2025-10-20"
-
-# 5. Crea una prenotazione
-python -m src.main create-reservation <USER_ID> <RESOURCE_ID> "2025-10-20 10:00:00" "2025-10-20 12:00:00" --purpose "Workshop"
-```
-
----
-
-## 🎓 Task di Apprendimento con GitHub Copilot
-
-### Task 1: Esplorazione del Codice
-Apri `src/models.py` e usa **Ctrl+I** (Inline Chat) per chiedere:
-- "Spiega cosa fa questa classe"
-- "Come funziona la validazione delle date?"
-
-### Task 2: Implementare Nuove Feature (Multi-turn Chat)
-
-#### Sistema di Notifiche
-1. "Voglio aggiungere un sistema di notifiche per le prenotazioni"
-2. "Implementa una classe NotificationManager"
-
-#### Sistema di Cancellazione con Penalità
-1. "Voglio implementare una politica di cancellazione con penalità"
-2. "Le cancellazioni entro 24h dovrebbero avere una penalità del 50%"
-
-#### Statistiche e Report
-1. "Crea una classe ReportGenerator per statistiche"
-2. "Implementa un metodo per ottenere le risorse più prenotate"
-
-### Task 3: Refactoring
-- Usa Inline Chat: "Migliora la gestione degli errori con eccezioni personalizzate"
-- "Aggiungi type hints completi a questa funzione"
-- "Genera una docstring dettagliata in formato Google Style"
-
-### Task 4: Testing Avanzato
-- Seleziona una funzione: "Genera test unitari per questa funzione"
-- "Aggiungi test per i casi limite ed edge cases"
-- "Crea fixtures pytest per gli oggetti Utente e Risorsa"
-
-### Task 5: CLI Migliorata
-- "Aggiungi un menu interattivo con rich o questionary"
-- "Implementa autocompletamento per i comandi"
-- "Aggiungi colori e formattazione"
-
-### Task 6: Validazione
-- "Aggiungi validazione con pydantic per i modelli"
-- "Implementa controlli per evitare doppie prenotazioni"
-- "Aggiungi limiti di prenotazione per utente (max 3 contemporanee)"
-
-### Task 7: Performance
-- "Come posso ottimizzare la ricerca di prenotazioni disponibili?"
-- "Implementa un sistema di cache per le query frequenti"
-
-### Task 8: Database Migration
-- "Voglio migrare da JSON a SQLite. Come dovrei procedere?"
-- "Crea lo schema del database per le prenotazioni"
-
-### Task 9: API REST
-- "Crea un'API REST con FastAPI per questo sistema"
-- "Implementa gli endpoint CRUD per le prenotazioni"
-
-### Task 10: Code Review
-- "Questa funzione segue le best practices Python?"
-- "Ci sono potenziali bug in questo codice?"
-
----
-
-## 🔧 Risoluzione Problemi
-
-### ImportError o ModuleNotFoundError
-Assicurati di:
-1. Essere nella directory `level-1.1`
-2. Usare `python -m src.main` invece di `python src/main.py`
-3. Aver installato le dipendenze: `pip install -r requirements.txt`
-
-### Pytest non trova i moduli
-```bash
-export PYTHONPATH="${PYTHONPATH}:$(pwd)/src"
-pytest test/ -v
-```
-
-## 📋 Comandi CLI - Riferimento Rapido
-
-| Comando | Esempio |
-|---------|---------|
-| `init-demo` | `python -m src.main init-demo` |
-| `stats` | `python -m src.main stats` |
-| `list-resources` | `python -m src.main list-resources` |
-| `list-reservations` | `python -m src.main list-reservations` |
-| `create-reservation` | `python -m src.main create-reservation USER_ID RES_ID "2025-10-25 09:00:00" "2025-10-25 11:00:00"` |
-| `cancel-reservation` | `python -m src.main cancel-reservation RSV_ID` |
-| `check-availability` | `python -m src.main check-availability RES_ID "2025-10-25"` |
-
-## 💡 Tips per Usare Copilot
-
-1. **Sii Specifico**: Invece di "migliora questo codice", chiedi "aggiungi validazione degli input"
-2. **Iterativo**: Affina la richiesta in base alle risposte
-3. **Contesto**: Fornisci contesto nelle domande
-4. **Combina Strumenti**: Usa sia Inline Chat (Ctrl+I) che la Chat
-5. **Code Review**: Chiedi sempre a Copilot di revisionare il codice generato
-
-## 🏆 Sfide Extra
-
-- Implementa un sistema di ricorrenza per prenotazioni settimanali
-- Aggiungi supporto multi-tenant con isolamento dati
-- Crea un dashboard web con visualizzazioni delle prenotazioni
-- Implementa notifiche via email/SMS reali
-
-## 📚 Risorse
-
-- [Documentazione GitHub Copilot](https://docs.github.com/en/copilot)
-- [Best Practices Python](https://peps.python.org/pep-0008/)
-- [Testing in Python](https://docs.pytest.org/)
-
-Buon divertimento con GitHub Copilot! 🚀
+For questions or issues, please refer to the documentation or open an issue.
