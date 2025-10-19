@@ -23,7 +23,7 @@ The application follows a simple file-based architecture with minimal dependenci
 - CORS enabled for frontend flexibility
 
 **Frontend**
-- Single-page application with vanilla JavaScript or React
+- Single-page application with vanilla JavaScript
 - Real-time updates via polling (every 5 seconds)
 - Local state management
 
@@ -45,3 +45,4 @@ The application follows a simple file-based architecture with minimal dependenci
 /data
 /boards # Board JSON files
 /users # User data
+/frontend # Static assets
